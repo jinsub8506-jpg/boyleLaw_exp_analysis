@@ -1,0 +1,277 @@
+body {
+  font-family: sans-serif;
+  background: #eef;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding-top: 20px;
+  margin-left: 330px;
+}
+
+#background-wrapper {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 1400px;
+  height: 900px;
+  background-image: url("lab-background.png");
+  background-repeat: no-repeat;
+  background-size: 1400px 900px;
+  z-index: -3;
+}
+
+#sensor {
+  margin-top: 10px;
+  font-size: 18px;
+  background: #000;
+  color: #fff;
+  font-weight: bold;
+  padding: 10px;
+  border: 1px solid #ccc;
+  text-align: center;
+  z-index: 3;
+}
+
+input[type="range"] {
+  width: 300px;
+  margin-top: 20px;
+}
+
+#weight-pool {
+  position: fixed;
+  top: 150px;
+  left: 30px;
+  width: 80px;
+  height: 330px;
+  background: #ddd;
+  border: 2px solid #aaa;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  z-index: 1;
+}
+
+.weight {
+  width: 50px;
+  height: 40px;
+  background: #888;
+  cursor: grab;
+  background-image: url('weight.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  z-index: 1;
+}
+
+/* rig와 sensor-anchor를 분리 */
+#rig {
+  /* 초기 위치를 스크립트로 제어하기 위해 top, left 값 삭제 */
+  position: absolute;
+  width: 90px;
+  height: 100px;
+  background-image: url('sensor.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  cursor: grab;
+  /* z-index를 추가하여 드래그 가능하게 만듭니다. */
+  z-index: 3;
+}
+
+#sensor-pool {
+  position: absolute;
+  top: 300px;
+  left: 400px;
+  width: 300px;
+  height: 300px;
+  border: 2px dashed #007bff;
+  background-color: rgba(0, 123, 255, 0.1);
+  box-sizing: border-box;
+}
+
+#drop-zone {
+  position: absolute;
+  top: 150px;
+  left: 150px;
+  width: 100px;
+  height: 100px;
+  border: 2px dashed #ff0000;
+  background-color: rgba(255, 0, 0, 0.1);
+  box-sizing: border-box;
+  z-index: 2;
+}
+
+
+/* 🧪 바렐 */
+#barrel {
+  position: absolute;
+  top: 200px;
+  left: 150px;
+  width: 100px;
+  height: 400px;
+  background-image: url('barrel.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  z-index: -1;
+  display: flex;
+  align-items: flex-end;
+}
+
+/* 플런져 */
+#plunger {
+  position: absolute;
+  top: 210px;
+  bottom: 0;
+  height: 400px;
+  width: 100px;
+  background-image: url('plunger.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  z-index: 1;
+}
+
+/* 📏 눈금 영역 */
+#scale {
+  position: absolute;
+  top: 60px;
+  left: 10px;
+  width: 80px;
+  height: 300px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+
+.tick {
+  position: absolute;
+  left: 5px;
+  font-size: 12px;
+  color: #000;
+  width: 100%;
+  padding-bottom: 2px;
+  border-bottom: 1px solid #000;
+  border-top: none;
+  z-index: 2;
+}
+
+.subtick {
+  position: absolute;
+  right: 5px;
+  width: 30%;
+  height: 0;
+  border-bottom: 1px solid #444;
+  opacity: 0.6;
+  z-index: 2;
+}
+
+.midtick {
+  position: absolute;
+  right: 5px;
+  width: 60%;
+  height: 0;
+  border-bottom: 2px solid #444;
+  opacity: 0.8;
+  z-index: 2;
+}
+
+.weight-label {
+  font-size: 16px;
+  font-weight: bold;
+  margin-bottom: 10px;
+  color: #333;
+}
+
+.string-segment {
+  width: 4px;
+  height: 5px;
+  background: #444;
+  border-radius: 2px;
+  margin: 0 auto;
+}
+
+.volume-control {
+    position: absolute;
+    top: 610px; /* sensor-pool보다 아래에 위치하도록 값 조정 */
+    left: 400px;
+}
+
+#chart-container {
+  position: absolute;
+  top: 50px;
+  left: 850px;
+  background-color: #f9f9f9;
+  border: 1px solid #ccc;
+  padding: 15px;
+  box-shadow: 3px 3px 8px rgba(0,0,0,0.1);
+  border-radius: 5px;
+}
+
+#pressureVolumeChart {
+  border: 1px solid #aaa;
+  background-color: #fff;
+}
+
+.table-container {
+  margin-top: 15px;
+  width: 100%;
+  max-height: 200px; /* 표가 너무 길어지면 스크롤 생성 */
+  overflow-y: auto;
+}
+
+#dataTable {
+  width: 100%;
+  border-collapse: collapse; /* 테두리 겹침 방지 */
+  font-size: 14px;
+}
+
+#dataTable th, #dataTable td {
+  border: 1px solid #ccc;
+  padding: 8px;
+  text-align: center;
+}
+
+#dataTable th {
+  background-color: #f2f2f2;
+  font-weight: bold;
+  position: sticky; /* 스크롤 시 헤더 고정 */
+  top: 0;
+}
+
+/* in style.css */
+
+/* 파일 맨 아래에 아래 코드를 추가하세요. */
+
+.button-container {
+  display: flex; /* 버튼들을 수평으로 배치 */
+  gap: 10px; /* 버튼 사이의 간격을 10px로 설정 */
+  margin-top: 15px; /* 위쪽 슬라이더와의 간격 */
+  margin-bottom: 5px; /* 아래쪽 설명 텍스트와의 간격 */
+}
+
+.button-container button {
+  width: 100px; /* 모든 버튼의 너비를 100px로 통일 */
+  padding: 8px 0; /* 상하 여백 */
+  font-size: 14px;
+  font-weight: bold;
+  color: white;
+  background-color: #4a90e2; /* 기본 파란색 배경 */
+  border: none;
+  border-radius: 5px; /* 모서리를 둥글게 */
+  cursor: pointer; /* 마우스를 올리면 손가락 모양으로 변경 */
+  transition: background-color 0.2s; /* 색상 변경 시 부드러운 효과 */
+}
+
+/* 마우스를 올렸을 때 버튼 색상을 살짝 어둡게 변경 */
+.button-container button:hover {
+  background-color: #357abd;
+}
+
+/* 비활성화된 버튼 스타일 */
+.button-container button:disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
+}
